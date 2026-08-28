@@ -1,0 +1,3 @@
+"use server";
+import {getCurrentOrgId} from "@/lib/auth";import {revalidatePath} from "next/cache";
+export async function createProduct(f:FormData){const {supabase:s,organizationId}=await getCurrentOrgId();const {error}=await s.from("products").insert({organization_id:organizationId,sku:String(f.get("sku")||"")||null,name:String(f.get("name")||""),category:String(f.get("category")||"")||null,moq:Number(f.get("moq")||0)||null,cost:Number(f.get("cost")||0)||null,fob_price:Number(f.get("fob_price")||0)||null,currency:String(f.get("currency")||"USD"),lead_time_days:Number(f.get("lead_time_days")||0)||null,description:String(f.get("description")||"")||null});if(error)throw new Error(error.message);revalidatePath("/products")}
